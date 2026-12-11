@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointment Desk</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/doctor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/">Appointment Desk</a>
+      <a class="button secondary" href="/display" target="_blank" rel="noopener">Open waiting-room display <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell doctor">
+    <h1>Patient appointments</h1>
+    <p class="subtitle">Register patients and manage the waiting-room queue.</p>
+    <div class="doctor-grid">
+      <section class="card registration" aria-labelledby="register-heading">
+        <h2 id="register-heading">Register a patient</h2>
+        <form id="register-form">
+          <label for="name">Patient name</label>
+          <input id="name" name="name" maxlength="80" autocomplete="off" placeholder="Enter patient name" required>
+          <label for="mobile">Mobile number</label>
+          <input id="mobile" name="mobile" type="tel" autocomplete="off" maxlength="24" placeholder="Enter mobile number" required>
+          <button class="button primary" type="submit">Register patient</button>
+        </form>
+        <p id="register-message" class="message" role="status"></p>
+      </section>
+      <section class="card queue" aria-labelledby="queue-heading">
+        <div class="queue-heading">
+          <div>
+            <h2 id="queue-heading">Appointment queue</h2>
+            <p id="queue-count" class="queue-count">Loading appointments…</p>
+          </div>
+          <span class="connection" id="connection" role="status" data-live="false">Connecting</span>
+        </div>
+        <p id="queue-message" class="message queue-message" role="status" hidden></p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Ticket</th><th scope="col">Patient</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+            </thead>
+            <tbody id="queue-body"></tbody>
+          </table>
+        </div>
+        <p id="queue-empty" class="empty" hidden>No appointments yet.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

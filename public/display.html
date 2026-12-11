@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waiting Room | Appointment Desk</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/display.js" defer></script>
+</head>
+<body class="display-page">
+  <div class="screen">
+    <header class="screen-header">
+      <h1>Waiting room</h1>
+      <span class="connection" id="connection" role="status" data-live="false">Connecting</span>
+    </header>
+    <main class="screen-main" aria-live="polite" aria-atomic="true">
+      <p id="screen-label" class="screen-label">Appointment queue</p>
+      <p id="screen-number" class="screen-number" hidden></p>
+      <h2 id="screen-name">Connecting to the appointment desk…</h2>
+      <p id="screen-status" class="screen-status" hidden></p>
+    </main>
+    <footer class="screen-footer">
+      <span id="waiting-count">—</span>
+      <button class="button sound" type="button" id="sound" aria-pressed="false">Enable sound</button>
+    </footer>
+  </div>
+</body>
+</html>
